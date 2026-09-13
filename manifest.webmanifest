@@ -1,27 +1,30 @@
 {
-  "name": "Planpult · Schuljahr 2026/27",
-  "short_name": "Planpult",
-  "description": "Persönliches Schuljahr- und Belastungs-Cockpit mit Korrektur-Rechner.",
-  "id": "./",
-  "start_url": "./",
+  "name": "Unterrichts-Cockpit NRW V16",
+  "short_name": "Unterrichts-Cockpit",
+  "description": "Planungs- und Tages-App für Unterrichtsreihen, Kompetenzpfade und den Unterrichtsalltag.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f4f1e8",
-  "theme_color": "#355c54",
-  "lang": "de-DE",
+  "background_color": "#f4f1eb",
+  "theme_color": "#f4f1eb",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

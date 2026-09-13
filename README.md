@@ -1,45 +1,54 @@
-# Planpult 1.2
+# Unterrichts-Cockpit V16
 
-Planpult ist ein lokales Schuljahr- und Belastungs-Cockpit für das Schuljahr 2026/27. Die statische Web-App läuft ohne Serverlogik, speichert Aufgaben ausschließlich im Browser und kann als Progressive Web App auf dem Startbildschirm installiert werden.
+V16 ist ein Neuaufbau mit zwei klaren Einstiegen: **Mein Tag** und **Planen**.
 
-## Funktionen
+## Kernlogik
 
-- Wochenansicht mit festem Stundenplan und geschütztem Mittwoch als Haupt-Arbeitstag
-- Belastungsampel für Woche und einzelne Tage mit frei einstellbarem Puffer
-- Aufgaben für Korrektur, Vorbereitung, Nachbereitung, Elternkommunikation, Klassenleitung, Fach-/Projektarbeit und Schulorganisation
-- automatische Verteilung großer Aufgaben in Arbeitsblöcke bis zur Frist – auch über mehrere Wochen
-- Jahresplan 2026/27 mit Suche und Vorbereitungsvorschlägen
-- differenzierter Korrektur-Rechner für Deutsch, Spanisch und Musik
-- transparente Kennzeichnung von empirisch gestützten Ausgangswerten, Proxywerten und reinen Planwerten
-- persönliche Korrekturwerte aus eingegebener Ist-Zeit; diese werden künftig bevorzugt vorgeschlagen
-- lokales Backup und Restore als JSON
-- Dark Mode, Smartphone-Layout und Offline-Betrieb nach dem ersten Laden
+- **Mein Tag**: Stundenplan → Unterricht/Orga → Material-Packliste → konkrete Stunde.
+- **Planen**: Fächer/Lerngruppen → Reihe → Kompetenzpfad → konkrete Stunde.
+- Der **aktuelle Kompetenzstand** ist vom Kalender getrennt und kann jederzeit verschoben werden. Fällt Unterricht aus, bleibt der Stand einfach stehen.
+- Ein doppelter Unterrichtsblock wird stundenweise prognostiziert; nach einer nicht geschafften Stunde wird der nächste Slot automatisch mit dem unveränderten tatsächlichen Stand berechnet.
+- Der Timer warnt in den letzten 20 % orange und in den letzten 5 % rot.
+- Die App ist fachoffen. Fächer und Lerngruppen sind frei anlegbar und farblich markiert.
+- Der **Reihen-Check** ist sichtbar in die Planung eingebunden: Kontext exportieren → Auftrag kopieren → ChatGPT → V16-Ergebnis importieren.
 
-## Korrekturwerte
+## Datenschutz / Speicherung
 
-Die Deutsch-Werte orientieren sich an einer kleinen NRW-Selbstauskunft zu Korrekturzeiten und sind in der App entsprechend vorsichtig gekennzeichnet. Für Spanisch werden Werte anderer moderner Fremdsprachen als Proxy verwendet. Vokabeltests und Musiktests sind ausdrücklich als Planwerte gekennzeichnet. Persönliche Ist-Zeiten überschreiben keinen Forschungswert, sondern bilden einen getrennten, bevorzugten persönlichen Durchschnitt.
+Die App ist statisch. Unterrichtsdaten liegen lokal im Browser. Für wichtige Daten regelmäßig **Backup** exportieren. Keine personenbezogenen Schülerdaten eintragen.
 
-## Veröffentlichung mit GitHub Pages
+## GitHub Pages
 
-Alle Dateien gehören direkt in das Root-Verzeichnis des Branches `main`:
+Inhalt des Ordners in ein Repository laden → Settings → Pages → Deploy from a branch → `main` / `/ (root)`.
 
-1. In GitHub **Settings → Pages** öffnen.
-2. Unter **Build and deployment** die Quelle **Deploy from a branch** wählen.
-3. Branch **main** und Ordner **/(root)** auswählen und speichern.
-4. Nach dem ersten Deployment ist die App unter `https://knopius87.github.io/Planpult/` erreichbar.
+## Beispiele
 
-Die Pfade in HTML, Manifest und Service Worker sind relativ (`./`). Deshalb funktioniert die PWA auch unter dem GitHub-Pages-Unterpfad `/Planpult/`.
+Im Ordner `examples/` liegen drei ältere Cockpit-Reihen, die V16 über **Import** automatisch in das neue Kompetenzpfad-Modell migriert.
 
-## Datenschutz
+Die generische GitHub-Fassung enthält bewusst keinen persönlichen Stundenplan.
 
-Aufgaben, Regeln und persönliche Korrekturwerte werden in `localStorage` des verwendeten Browsers gespeichert. Es werden keine persönlichen Daten an einen Server übertragen. Ein Browserwechsel oder das Löschen der Websitedaten entfernt lokale Einträge; dafür gibt es die Backup-Funktion unter **Regeln**.
 
-## Dateien
+## Persönliche Pilotfassung
 
-- `index.html` – Startdatei
-- `styles.css` – Oberfläche und Smartphone-Layout
-- `app.js` – Planung, Belastungslogik, Korrektur-Rechner und Speicherung
-- `events.js` / `events.json` – schulischer Terminplan 2026/27
-- `manifest.webmanifest` – Installationsmetadaten
-- `service-worker.js` – Offline-Cache `planpult-v1.2.0`
-- `icon-192.png` / `icon-512.png` – Homescreen-Icons
+Diese ZIP-Fassung startet auf einem neuen Browserprofil mit den drei bereits erarbeiteten Reihen und dem übertragenen Stundenplan 2026/27. Sie ist daher für den eigenen Praxistest gedacht und sollte nicht unverändert öffentlich an Kolleg*innen weitergegeben werden. Für die Weitergabe die generische V16-Fassung verwenden.
+
+
+## App-Icon / Startbildschirm
+
+Dieses Paket enthält das neue App-Icon auf Basis des ausgewählten Motivs **„Kompass und offenes Buch“**.
+
+Enthalten sind:
+- `icons/icon-192.png`
+- `icons/icon-512.png`
+- `icons/icon-512-maskable.png`
+- `icons/apple-touch-icon.png`
+- `icons/favicon-32.png`
+- `icons/favicon-16.png`
+- `favicon.ico`
+- `manifest.webmanifest`
+- `sw.js`
+
+### Für GitHub Pages
+1. Alle Dateien dieses Pakets in das Repository kopieren.
+2. GitHub Pages aktivieren bzw. neu deployen.
+3. Auf dem Smartphone die Seite neu öffnen.
+4. Falls ein altes Icon zwischengespeichert ist: alte Verknüpfung löschen und die App erneut **Zum Startbildschirm hinzufügen**.
